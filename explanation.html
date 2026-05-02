@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sales Dashboard — Full Code Explanation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fira+Code&family=Poppins:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0f0f1a;
+    color: #FFE066;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    padding: 40px;
+  }
+
+  /* Cover Page */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    page-break-after: always;
+    border: 3px solid #FFE066;
+    border-radius: 20px;
+    padding: 60px 40px;
+    margin-bottom: 60px;
+  }
+  .cover h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #FFE066;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .cover .subtitle {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin-bottom: 40px;
+  }
+  .cover .badge-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+  .cover .badge {
+    background: #1e1e3a;
+    border: 1px solid #FFE066;
+    color: #FFE066;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .cover .for-beginner {
+    background: #FFE066;
+    color: #0f0f1a;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  /* Section */
+  .section {
+    page-break-before: always;
+    margin-bottom: 60px;
+    padding-top: 20px;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #FFE066;
+    border-bottom: 3px solid #FFE066;
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+  }
+
+  .sub-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #FFE066;
+    background: #1e1e3a;
+    padding: 10px 16px;
+    border-left: 4px solid #FFE066;
+    border-radius: 0 8px 8px 0;
+    margin: 28px 0 14px 0;
+  }
+
+  /* Code block */
+  .code-block {
+    background: #1a1a2e;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.82rem;
+    color: #7dd3fc;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 10px 0 6px 0;
+    line-height: 1.7;
+  }
+
+  /* Explanation */
+  .explain {
+    color: #FFE066;
+    background: #1a1500;
+    border-left: 4px solid #FFE066;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 4px 0 20px 0;
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+
+  .explain strong {
+    color: #fff;
+  }
+
+  /* Analogy box */
+  .analogy {
+    background: #1a2a1a;
+    border: 1px solid #4ade80;
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #86efac;
+    font-size: 0.88rem;
+    margin: 10px 0 20px 0;
+  }
+  .analogy::before {
+    content: "💡 Think of it like: ";
+    font-weight: 700;
+    color: #4ade80;
+  }
+
+  /* Info box */
+  .info-box {
+    background: #1a1a30;
+    border: 1px solid #818cf8;
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: #a5b4fc;
+    font-size: 0.88rem;
+    margin: 10px 0 20px 0;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+  }
+  th {
+    background: #FFE066;
+    color: #0f0f1a;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #2a2a40;
+    color: #FFE066;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #141428; }
+
+  /* Page break helper */
+  .break { page-break-before: always; padding-top: 20px; }
+
+  /* Flow diagram */
+  .flow {
+    background: #1a1a2e;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    margin: 20px 0;
+  }
+  .flow-step {
+    display: inline-block;
+    background: #FFE066;
+    color: #0f0f1a;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin: 6px;
+  }
+  .flow-arrow {
+    color: #aaa;
+    font-size: 1.4rem;
+    display: block;
+    margin: 4px 0;
+  }
+
+  @media print {
+    body { background: #0f0f1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cover { page-break-after: always; }
+    .section { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ COVER PAGE ═══════════════════════════ -->
+<div class="cover">
+  <div style="font-size:4rem;margin-bottom:20px">📊</div>
+  <h1>Sales Dashboard<br>Complete Code Explanation</h1>
+  <div class="subtitle">Every single line explained in plain English — for absolute beginners</div>
+  <div class="badge-row">
+    <span class="badge">HTML</span>
+    <span class="badge">CSS</span>
+    <span class="badge">JavaScript</span>
+    <span class="badge">Google Apps Script</span>
+    <span class="badge">Google Sheets</span>
+    <span class="badge">GitHub Pages</span>
+  </div>
+  <div class="for-beginner">Zero coding knowledge required to read this</div>
+  <div style="margin-top:40px;color:#666;font-size:0.8rem">Created by Claude AI &nbsp;•&nbsp; 2026</div>
+</div>
+
+
+<!-- ═══════════════════════════ CHAPTER 1 ═══════════════════════════ -->
+<div class="section">
+  <div class="section-title">Chapter 1 — What Are We Building?</div>
+
+  <div class="explain">
+    We built a <strong>Sales Dashboard</strong> — a webpage where you can track companies, their status (Active, Demo, Demo Expired), and notes. The data is saved in Google Sheets and the dashboard is hosted on GitHub Pages so anyone can access it via a link.
+  </div>
+
+  <div class="sub-title">The 3 Parts of Our Project</div>
+  <table>
+    <tr><th>Part</th><th>File</th><th>Language</th><th>What it does</th></tr>
+    <tr><td>Dashboard</td><td>index.html</td><td>HTML + CSS + JavaScript</td><td>The webpage you see and interact with</td></tr>
+    <tr><td>Connector</td><td>Code.gs</td><td>Google Apps Script (JavaScript)</td><td>Receives requests and reads/writes Google Sheet</td></tr>
+    <tr><td>Database</td><td>Google Sheet</td><td>No code — just a spreadsheet</td><td>Stores all company data permanently</td></tr>
+  </table>
+
+  <div class="sub-title">How They Talk to Each Other</div>
+  <div class="flow">
+    <div class="flow-step">You open the dashboard link</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">GitHub Pages loads index.html</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">JavaScript sends a request to Google Apps Script</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">Apps Script checks secret key → reads Google Sheet</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">Sends data back → Dashboard shows it</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════ CHAPTER 2 ═══════════════════════════ -->
+<div class="section">
+  <div class="section-title">Chapter 2 — index.html (Part 1: The HTML Head)</div>
+
+  <div class="explain">HTML = <strong>H</strong>yper<strong>T</strong>ext <strong>M</strong>arkup <strong>L</strong>anguage. It is the skeleton of every webpage. HTML tells the browser WHAT to show — a button, a table, a heading, a form. It uses tags like &lt;div&gt;, &lt;button&gt;, &lt;table&gt;.</div>
+
+  <div class="sub-title">Line 1 — Document Type</div>
+  <div class="code-block">&lt;!DOCTYPE html&gt;</div>
+  <div class="explain">The very first line of every webpage. It tells the browser: <strong>"This is a modern HTML5 webpage."</strong> Without this, the browser might display things incorrectly.</div>
+
+  <div class="sub-title">Line 2 — Open HTML Tag</div>
+  <div class="code-block">&lt;html lang="en"&gt;</div>
+  <div class="explain">Opens the entire webpage. Everything between &lt;html&gt; and &lt;/html&gt; is the webpage. <strong>lang="en"</strong> tells the browser the language is English — used by screen readers and translation tools.</div>
+
+  <div class="sub-title">Line 3 — Head Section</div>
+  <div class="code-block">&lt;head&gt;</div>
+  <div class="explain">The "behind the scenes" section. Nothing inside &lt;head&gt; is shown on screen. It's where we set up tools, fonts, and settings that the page needs.</div>
+
+  <div class="sub-title">Line 4 — Character Set</div>
+  <div class="code-block">&lt;meta charset="UTF-8"&gt;</div>
+  <div class="explain"><strong>charset</strong> = character set = which characters the page can display. <strong>UTF-8</strong> supports ALL characters: English, Hindi, emojis, special symbols like ©, €, ₹. Without this, some characters may appear as question marks or boxes.</div>
+
+  <div class="sub-title">Line 5 — Viewport (Mobile Support)</div>
+  <div class="code-block">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</div>
+  <div class="explain">Makes the dashboard look good on phones and tablets, not just desktop computers. <strong>width=device-width</strong> = use the screen's actual width. <strong>initial-scale=1.0</strong> = don't zoom in or out on load.</div>
+  <div class="analogy">A newspaper printing company that adjusts its layout to fit whether you're reading on a big broadsheet or a small phone screen.</div>
+
+  <div class="sub-title">Line 6 — Page Title</div>
+  <div class="code-block">&lt;title&gt;Sales Dashboard&lt;/title&gt;</div>
+  <div class="explain">The text shown on the browser tab at the top of the screen. Also shown in Google search results if the page were indexed.</div>
+
+  <div class="sub-title">Line 7 — Bootstrap CSS Library</div>
+  <div class="code-block">&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"&gt;</div>
+  <div class="explain"><strong>Bootstrap</strong> is a free design library made by Twitter. It gives us hundreds of ready-made styles — buttons, cards, tables, modals — without having to write CSS from scratch. <strong>link rel="stylesheet"</strong> = load this CSS file and apply it to our page. It comes from the internet (cdn.jsdelivr.net) so no file to download.</div>
+  <div class="analogy">Buying a ready-made furniture set instead of building furniture from raw wood.</div>
+
+  <div class="sub-title">Line 8 — Font Awesome Icons</div>
+  <div class="code-block">&lt;link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"&gt;</div>
+  <div class="explain"><strong>Font Awesome</strong> is a free icon library with thousands of icons. This is where our ✏️ pen icon, 🗑️ trash icon, 🔄 refresh icon, and 📊 chart icon come from. We just write a class name and the icon appears automatically.</div>
+
+  <div class="sub-title">Line 9 — Chart.js Library</div>
+  <div class="code-block">&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"&gt;&lt;/script&gt;</div>
+  <div class="explain"><strong>Chart.js</strong> is a free JavaScript library that draws beautiful charts. Without this, we would need to write hundreds of lines of code to draw even a simple pie chart. With Chart.js, we just give it numbers and it draws the chart automatically.</div>
+</div>
+
+
+<!-- ═══════════════════════════ CHAPTER 3 ═══════════════════════════ -->
+<div class="section">
+  <div class="section-title">Chapter 3 — index.html (Part 2: The CSS Styling)</div>
+
+  <div class="explain">CSS = <strong>C</strong>ascading <strong>S</strong>tyle <strong>S</strong>heets. CSS controls HOW things look — colors, sizes, spacing, borders, shadows. Without CSS, everything would be plain black text on a white background with no design at all.</div>
+
+  <div class="sub-title">Body Background & Font</div>
+  <div class="code-block">body { background: #f0f4f8; font-family: 'Segoe UI', system-ui, sans-serif; }</div>
+  <div class="explain"><strong>body</strong> = the entire visible page. <strong>background: #f0f4f8</strong> = a soft light blue-grey color (hex color code). <strong>font-family</strong> = the text font to use across the whole page. "Segoe UI" is a clean modern font used in Windows. If it's not available, try "system-ui", then the default "sans-serif".</div>
+
+  <div class="sub-title">Top Bar Gradient</div>
+  <div class="code-block">.topbar {
+  background: linear-gradient(135deg, #1a3a6e 0%, #2563eb 100%);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(37,99,235,0.35);
+}</div>
+  <div class="explain">
+    <strong>.topbar</strong> = styles the dark blue navigation bar at the top.<br><br>
+    <strong>linear-gradient(135deg, #1a3a6e 0%, #2563eb 100%)</strong> = a colour gradient that starts dark navy blue and fades to bright blue, at a 135-degree angle. That's why the bar has that smooth colour transition.<br><br>
+    <strong>padding: 0.85rem 1.5rem</strong> = breathing space inside the bar. Top/bottom = 0.85rem, left/right = 1.5rem. "rem" is a unit of size relative to the base font size.<br><br>
+    <strong>display: flex</strong> = arrange child elements in a row (flexbox layout).<br><br>
+    <strong>align-items: center</strong> = vertically centre the title and buttons inside the bar.<br><br>
+    <strong>justify-content: space-between</strong> = push the title to the far left and buttons to the far right.<br><br>
+    <strong>box-shadow</strong> = adds a soft blue shadow under the bar to give it depth.
+  </div>
+
+  <div class="sub-title">Cards (White Boxes)</div>
+  <div class="code-block">.card { border: none; border-radius: 14px; box-shadow: 0 1px 6px rgba(0,0,0,0.08); }</div>
+  <div class="explain"><strong>border: none</strong> = no hard border line around cards. <strong>border-radius: 14px</strong> = rounded corners (14 pixels of curve). <strong>box-shadow</strong> = a very subtle shadow underneath each card so it appears to "float" above the background.</div>
+
+  <div class="sub-title">Stat Card Coloured Left Borders</div>
+  <div class="code-block">.stat-card.s-total   { border-left: 4px solid #2563eb; }  /* Blue  */
+.stat-card.s-active  { border-left: 4px solid #16a34a; }  /* Green */
+.stat-card.s-demo    { border-left: 4px solid #d97706; }  /* Orange */
+.stat-card.s-expired { border-left: 4px solid #dc2626; }  /* Red   */</div>
+  <div class="explain">Each of the 4 stat cards (Total, Active, Demo, Demo Expired) gets a <strong>4-pixel thick coloured line on its left side</strong>. This is that colour stripe you see on the left edge of each card. The hex codes (#2563eb etc.) are specific colours.</div>
+
+  <div class="sub-title">Status Badge Pills</div>
+  <div class="code-block">.badge-pill { border-radius: 999px; padding: 3px 11px; font-size: 0.75rem; font-weight: 600; }
+.bp-active  { background: #dcfce7; color: #15803d; }
+.bp-demo    { background: #fef9c3; color: #a16207; }
+.bp-expired { background: #fee2e2; color: #b91c1c; }</div>
+  <div class="explain"><strong>border-radius: 999px</strong> = extremely rounded corners, making the badge look like a pill/capsule shape. Each status gets a different background and text colour: Active = green, Demo = yellow, Demo Expired = red.</div>
+
+  <div class="sub-title">Notes Cell (Long Text Handling)</div>
+  <div class="code-block">.notes-cell { max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }</div>
+  <div class="explain"><strong>max-width: 220px</strong> = notes column can't be wider than 220px. <strong>white-space: nowrap</strong> = never wrap text to a new line. <strong>overflow: hidden</strong> = hide anything that goes beyond the width. <strong>text-overflow: ellipsis</strong> = show "..." at the end of cut-off text. Together these prevent long notes from breaking the table layout.</div>
+
+  <div class="sub-title">Loading Spinner (Full Screen Overlay)</div>
+  <div class="code-block">#loadingSpinner {
+  position: fixed;
+  inset: 0;
+  background: rgba(248,250,252,0.92);
+  z-index: 9999;
+}</div>
+  <div class="explain"><strong>position: fixed</strong> = stays in place even if you scroll. <strong>inset: 0</strong> = shorthand for top:0, right:0, bottom:0, left:0 = covers the ENTIRE screen. <strong>rgba(248,250,252,0.92)</strong> = a near-white colour with 92% opacity (slightly see-through). <strong>z-index: 9999</strong> = sits on top of absolutely everything else. This creates the loading screen that blocks the dashboard until data is ready.</div>
+</div>
+
+
+<!-- ═══════════════════════════ CHAPTER 4 ═══════════════════════════ -->
+<div class="section">
+  <div class="section-title">Chapter 4 — index.html (Part 3: The HTML Body)</div>
+
+  <div class="explain">The &lt;body&gt; section is everything you actually SEE on the page — the top bar, cards, charts, table, and the popup form. HTML elements are like building blocks stacked together.</div>
+
+  <div class="sub-title">Loading Spinner HTML</div>
+  <div class="code-block">&lt;div id="loadingSpinner"&gt;
+  &lt;div class="spinner-border text-primary"&gt;&lt;/div&gt;
+  &lt;span class="text-muted small"&gt;Loading dashboard…&lt;/span&gt;
+&lt;/div&gt;</div>
+  <div class="explain"><strong>&lt;div&gt;</strong> = a generic container box. <strong>id="loadingSpinner"</strong> = a unique name so JavaScript can find and hide this element. <strong>spinner-border</strong> = a Bootstrap class that creates the spinning circle animation. <strong>text-primary</strong> = blue colour (Bootstrap colour class). The "Loading dashboard…" text shows below the spinner.</div>
+
+  <div class="sub-title">Top Navigation Bar</div>
+  <div class="code-block">&lt;div class="topbar"&gt;
+  &lt;div class="topbar-brand"&gt;
+    &lt;i class="fas fa-chart-bar"&gt;&lt;/i&gt;Sales Dashboard
+  &lt;/div&gt;
+  &lt;button onclick="loadData()"&gt;🔄&lt;/button&gt;
+  &lt;button onclick="openModal()"&gt;+ Add Company&lt;/button&gt;
+&lt;/div&gt;</div>
+  <div class="explain"><strong>class="topbar"</strong> = applies our CSS topbar styles (dark blue gradient). <strong>&lt;i class="fas fa-chart-bar"&gt;</strong> = Font Awesome icon — "fas" means solid style, "fa-chart-bar" is the icon name. <strong>onclick="loadData()"</strong> = when button is clicked, run the JavaScript function called loadData. <strong>onclick="openModal()"</strong> = when clicked, open the Add Company popup.</div>
+
+  <div class="sub-title">Main Content Area</div>
+  <div class="code-block">&lt;div class="container-fluid p-4" id="mainContent" style="display:none"&gt;</div>
+  <div class="explain"><strong>container-fluid</strong> = Bootstrap class — full-width container with padding. <strong>p-4</strong> = Bootstrap shorthand for padding: 1.5rem on all sides. <strong>id="mainContent"</strong> = JavaScript uses this to show/hide the entire dashboard. <strong>style="display:none"</strong> = HIDDEN when the page first loads. JavaScript makes it visible after data finishes loading.</div>
+
+  <div class="sub-title">Stat Cards Row</div>
+  <div class="code-block">&lt;div class="row g-3 mb-4"&gt;
+  &lt;div class="col-6 col-xl-3"&gt;
+    &lt;div class="card stat-card s-total"&gt;
+      &lt;div class="label"&gt;Total Companies&lt;/div&gt;
+      &lt;div class="value" id="s-total"&gt;0&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div>
+  <div class="explain"><strong>row g-3 mb-4</strong> = Bootstrap row layout with gap-3 spacing and margin-bottom-4. <strong>col-6 col-xl-3</strong> = on normal screens take up 6/12 columns (half width), on extra-large screens take 3/12 (quarter width). <strong>id="s-total"</strong> = JavaScript finds this by this ID and puts the count number inside. The <strong>0</strong> is just the starting value before data loads.</div>
+
+  <div class="sub-title">Chart Canvas Elements</div>
+  <div class="code-block">&lt;canvas id="pieChart"&gt;&lt;/canvas&gt;
+&lt;canvas id="barChart"&gt;&lt;/canvas&gt;</div>
+  <div class="explain"><strong>&lt;canvas&gt;</strong> is a special HTML element that acts as a blank drawing board. Chart.js finds these by their IDs and draws the charts inside them. Without these canvas elements, the charts would have nowhere to appear. The canvas itself is invisible — Chart.js does all the drawing.</div>
+
+  <div class="sub-title">Search Box</div>
+  <div class="code-block">&lt;input type="search" id="searchBox" oninput="renderTable()"
+       placeholder="Search by name, status, notes…"&gt;</div>
+  <div class="explain"><strong>type="search"</strong> = a search input field (shows an X to clear). <strong>id="searchBox"</strong> = JavaScript reads its value to filter companies. <strong>oninput="renderTable()"</strong> = EVERY TIME you type or delete a character, immediately run renderTable() to filter the results. This is why search is instant — it doesn't wait for you to press Enter.</div>
+
+  <div class="sub-title">Table Structure</div>
+  <div class="code-block">&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;#&lt;/th&gt;
+      &lt;th&gt;Company Name&lt;/th&gt;
+      &lt;th&gt;Status&lt;/th&gt;
+      &lt;th&gt;Notes&lt;/th&gt;
+      &lt;th&gt;Date Added&lt;/th&gt;
+      &lt;th&gt;Actions&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody id="tableBody"&gt;&lt;/tbody&gt;
+&lt;/table&gt;</div>
+  <div class="explain"><strong>&lt;thead&gt;</strong> = the header row (column titles). <strong>&lt;tbody id="tableBody"&gt;</strong> = the body of the table — starts completely EMPTY. JavaScript dynamically fills this with company rows after loading data. This is why id="tableBody" is important — JavaScript targets it to insert rows.</div>
+
+  <div class="sub-title">Add/Edit Modal (Popup Form)</div>
+  <div class="code-block">&lt;div class="modal fade" id="companyModal" tabindex="-1"&gt;</div>
+  <div class="explain"><strong>modal</strong> = Bootstrap's popup overlay feature. <strong>fade</strong> = animate with a fade in/out effect. <strong>id="companyModal"</strong> = JavaScript and Bootstrap reference this to show/hide the popup. <strong>tabindex="-1"</strong> = prevents the modal container itself from being tabbed to by keyboard.</div>
+
+  <div class="code-block">&lt;input type="hidden" id="editRowId"&gt;</div>
+  <div class="explain">An <strong>invisible input field</strong>. It stores the spreadsheet row number of the company being edited. You never see it. When adding a new company, this is empty. When editing, JavaScript puts the row number here so it knows which row to update in Google Sheets.</div>
+
+  <div class="code-block">&lt;select id="fStatus"&gt;
+  &lt;option value="Active"&gt;Active&lt;/option&gt;
+  &lt;option value="Demo"&gt;Demo&lt;/option&gt;
+  &lt;option value="Demo Expired"&gt;Demo Expired&lt;/option&gt;
+&lt;/select&gt;</div>
+  <div class="explain"><strong>&lt;select&gt;</strong> = a dropdown menu. Each <strong>&lt;option&gt;</strong> is one choice. The <strong>value</strong> attribute is what actually gets stored in the database. The text between the tags is what you see in the dropdown.</div>
+
+  <div class="code-block">&lt;button onclick="saveCompany()"&gt;Add&lt;/button&gt;</div>
+  <div class="explain">When you click this button, it runs the <strong>saveCompany()</strong> JavaScript function. That function reads the form values and sends them to Google Apps Script to save.</div>
+</div>
+
+
+<!-- ═══════════════════════════ CHAPTER 5 ═══════════════════════════ -->
+<div class="section">
+  <div class="section-title">Chapter 5 — index.html (Part 4: JavaScript — The Brain)</div>
+
+  <div class="explain">JavaScript is the language that makes the page interactive and smart. It can read data from the internet, update what's shown on screen, respond to button clicks, and much more. Every action you take on the dashboard is handled by JavaScript.</div>
+
+  <div class="sub-title">Configuration Variables</div>
+  <div class="code-block">const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycb.../exec';
+const SECRET_KEY = 'sales2024secret';</div>
+  <div class="explain"><strong>const</strong> = constant — a value that never changes. <strong>SCRIPT_URL</strong> = the address of your Google Apps Script web app. Every request goes to this URL. <strong>SECRET_KEY</strong> = the password sent with every request to prove it's coming from your dashboard and not some unknown source. Both must match exactly in index.html AND Code.gs.</div>
+
+  <div class="sub-title">Global Variables</div>
+  <div class="code-block">let companies = [];
+let pieInst, barInst;</div>
+  <div class="explain"><strong>let</strong> = a variable whose value CAN change. <strong>companies = []</strong> = an empty list (array) that will hold all company data loaded from Google Sheets. <strong>pieInst, barInst</strong> = variables to hold the chart objects — needed so we can destroy old charts before drawing new ones.</div>
+
+  <div class="code-block">const bsModal = new bootstrap.Modal(document.getElementById('companyModal'));</div>
+  <div class="explain">Prepares the popup modal so Bootstrap can control it. <strong>document.getElementById('companyModal')</strong> = finds the HTML element with id="companyModal". <strong>new bootstrap.Modal()</strong> = creates a Bootstrap modal controller for it. We store it in <strong>bsModal</strong> so we can call bsModal.show() and bsModal.hide() later.</div>
+
+  <div class="code-block">const STATUS_COLORS = {
+  'Active':       '#16a34a',
+  'Demo':         '#d97706',
+  'Demo Expired': '#dc2626'
+};</div>
+  <div class="explain">A <strong>dictionary</strong> (object) mapping each status to a hex colour code. Green for Active, Orange for Demo, Red for Demo Expired. Used in both the charts and the badge labels so colours are consistent throughout.</div>
+
+  <div class="sub-title">loadData() — Fetches All Companies</div>
+  <div class="code-block">async function loadData() {</div>
+  <div class="explain"><strong>function</strong> = a reusable block of code. <strong>async</strong> = asynchronous — this function can pause and wait for things (like internet responses) without freezing the entire page. Any function that uses <strong>await</strong> must be marked as async.</div>
+
+  <div class="code-block">  const res = await fetch(`${SCRIPT_URL}?action=getAll&key=${SECRET_KEY}`);</div>
+  <div class="explain"><strong>fetch()</strong> = sends a request to a URL over the internet — like opening a URL in your browser. <strong>await</strong> = pause here and wait for the response before continuing. The URL has two parameters added with <strong>?</strong>: action=getAll (what to do) and key=sales2024secret (the password). The backtick ` ` format lets us insert variables directly into the string.</div>
+  <div class="analogy">Calling a waiter (Apps Script) and saying "bring me all the orders (getAll) — here is my staff ID (secret key) to prove I work here."</div>
+
+  <div class="code-block">  const json = await res.json();
+  companies = json.companies || [];</div>
+  <div class="explain"><strong>res.json()</strong> = converts the response from raw text into a JavaScript object we can work with. <strong>json.companies</strong> = accesses the "companies" property of the returned data. <strong>|| []</strong> = "if companies is missing or null, use an empty list instead" — a safety fallback.</div>
+
+  <div class="sub-title">finishLoad() — Updates Everything After Data Loads</div>
+  <div class="code-block">function finishLoad() {
+  renderStats();
+  drawCharts();
+  renderTable();
+  setLoading(false);
+}</div>
+  <div class="explain">Called after data finishes loading. Runs 4 functions in order: update the number cards, draw the charts, fill the table, and hide the loading spinner. Having this as a separate function means we don't repeat these 4 lines in multiple places.</div>
+
+  <div class="sub-title">countByStatus() — Counts Companies per Status</div>
+  <div class="code-block">function countByStatus(list) {
+  return {
+    'Active':       list.filter(c => c.status === 'Active').length,
+    'Demo':         list.filter(c => c.status === 'Demo').length,
+    'Demo Expired': list.filter(c => c.status === 'Demo Expired').length
+  };
+}</div>
+  <div class="explain"><strong>list.filter(c => c.status === 'Active')</strong> = go through every company (c) in the list, keep only those where status equals "Active". <strong>.length</strong> = count how many were kept. This returns an object with three counts, used by both renderStats() and drawCharts().</div>
+  <div class="analogy">Like sorting a stack of cards into 3 piles (Active, Demo, Expired) and counting each pile.</div>
+
+  <div class="sub-title">drawCharts() — Draws Pie and Bar Charts</div>
+  <div class="code-block">if (pieInst) pieInst.destroy();
+if (barInst)  barInst.destroy();</div>
+  <div class="explain">Before drawing new charts, destroy existing ones. If we didn't do this, every time data refreshes, new charts would be drawn on top of old ones, causing visual glitches.</div>
+
+  <div class="code-block">pieInst = new Chart(document.getElementById('pieChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Active', 'Demo', 'Demo Expired'],
+    datasets: [{ data: values, backgroundColor: colors }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '60%'
+  }
+});</div>
+  <div class="explain"><strong>new Chart()</strong> = creates a new chart. First argument = the canvas element to draw in. Second argument = configuration object. <strong>type: 'doughnut'</strong> = a pie chart with a hole in the middle. <strong>labels</strong> = the legend text. <strong>data: values</strong> = the actual numbers. <strong>backgroundColor: colors</strong> = colour for each slice. <strong>cutout: '60%'</strong> = makes the hole 60% of the chart diameter.</div>
+
+  <div class="sub-title">renderTable() — Fills the Company Table</div>
+  <div class="code-block">const q = (document.getElementById('searchBox').value || '').toLowerCase();</div>
+  <div class="explain">Reads whatever text is in the search box. <strong>.value</strong> = the current text. <strong>|| ''</strong> = if empty, use an empty string. <strong>.toLowerCase()</strong> = convert to lowercase so "ACME" and "acme" both match when searching.</div>
+
+  <div class="code-block">const rows = q
+  ? companies.filter(c =>
+      c.name.toLowerCase().includes(q) ||
+      c.status.toLowerCase().includes(q) ||
+      (c.notes || '').toLowerCase().includes(q))
+  : companies;</div>
+  <div class="explain"><strong>q ? ... : companies</strong> = if search text exists, filter; otherwise show all. <strong>.includes(q)</strong> = checks if the company's name/status/notes contains the search text anywhere. The <strong>||</strong> means "or" — match any of the three fields.</div>
+
+  <div class="code-block">tbody.innerHTML = rows.map((c, i) => `&lt;tr&gt;
+  &lt;td&gt;${i + 1}&lt;/td&gt;
+  &lt;td&gt;${esc(c.name)}&lt;/td&gt;
+  ...
+&lt;/tr&gt;`).join('');</div>
+  <div class="explain"><strong>rows.map()</strong> = for every company, create an HTML table row. <strong>i + 1</strong> = row number (i starts at 0, so we add 1). <strong>esc(c.name)</strong> = safely display the name (explained later). <strong>.join('')</strong> = combine all the rows into one long HTML string. <strong>tbody.innerHTML = ...</strong> = inject all the rows into the table at once.</div>
+
+  <div class="sub-title">openModal() — Opens the Add/Edit Popup</div>
+  <div class="code-block">function openModal(company = null) {
+  document.getElementById('modalHeading').textContent = company ? 'Edit Company' : 'Add Company';
+  document.getElementById('editRowId').value = company ? company.id : '';
+  document.getElementById('fName').value = company ? company.name : '';
+  bsModal.show();
+}</div>
+  <div class="explain"><strong>company = null</strong> = default value — if called with no argument, company is null (meaning we're adding new). <strong>company ? 'Edit Company' : 'Add Company'</strong> = ternary operator — if company exists, show "Edit", otherwise show "Add". Sets the form fields to either the company's existing data (editing) or empty (adding). <strong>bsModal.show()</strong> = displays the popup with Bootstrap animation.</div>
+
+  <div class="sub-title">saveCompany() — Saves to Google Sheets</div>
+  <div class="code-block">const id     = document.getElementById('editRowId').value;
+const name   = document.getElementById('fName').value.trim();
+const status = document.getElementById('fStatus').value;
+const notes  = document.getElementById('fNotes').value.trim();</div>
+  <div class="explain">Reads the values the user typed/selected in the form. <strong>.value</strong> = gets the current value. <strong>.trim()</strong> = removes extra spaces from the beginning and end.</div>
+
+  <div class="code-block">if (!name) {
+  document.getElementById('fName').classList.add('is-invalid');
+  return;
+}</div>
+  <div class="explain"><strong>!name</strong> = "if name is empty". <strong>classList.add('is-invalid')</strong> = adds Bootstrap's red border to the input to show it's required. <strong>return</strong> = stop here, don't proceed.</div>
+
+  <div class="code-block">const payload = { key: SECRET_KEY, action: id ? 'update' : 'add', name, status, notes };
+if (id) payload.id = parseInt(id);</div>
+  <div class="explain">Builds the data package to send. <strong>id ? 'update' : 'add'</strong> = if editing, action is "update"; if new, action is "add". <strong>parseInt(id)</strong> = converts the ID from text to a whole number.</div>
+
+  <div class="code-block">const res = await fetch(`${SCRIPT_URL}?${new URLSearchParams(payload)}`);</div>
+  <div class="explain"><strong>URLSearchParams(payload)</strong> = converts the payload object into URL parameter format: <em>key=sales2024secret&action=add&name=Acme&status=Active&notes=test</em>. This gets added to the URL after <strong>?</strong> and sent to Apps Script as a GET request.</div>
+
+  <div class="sub-title">delCompany() — Deletes a Company</div>
+  <div class="code-block">if (!confirm(`Delete "${c.name}"? This cannot be undone.`)) return;</div>
+  <div class="explain"><strong>confirm()</strong> = shows a browser popup with OK and Cancel buttons. If the user clicks Cancel, <strong>confirm()</strong> returns false, <strong>!</strong> makes it true, and <strong>return</strong> stops the function. Only proceeds if user clicks OK.</div>
+
+  <div class="sub-title">Helper Functions</div>
+  <div class="code-block">function esc(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/&lt;/g, '&lt;')
+    .replace(/&gt;/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}</div>
+  <div class="explain">A <strong>security function</strong>. If a company name contains HTML code like &lt;script&gt;alert('hacked')&lt;/script&gt;, it would run in the browser! This function converts those characters into harmless text. Always escape user-provided text before inserting into HTML.</div>
+
+  <div class="code-block">function fmtDate(d) {
+  return new Date(d).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric'
+  });
+}</div>
+  <div class="explain"><strong>new Date(d)</strong> = converts a raw date string like "2026-04-17T10:00:00Z" into a Date object. <strong>toLocaleDateString('en-GB', ...)</strong> = formats it as "17 Apr 2026" in British English style.</div>
+
+  <div class="code-block">function showToast(msg, type) {
+  const t = document.createElement('div');
+  t.className = `alert alert-${type} position-fixed bottom-0 end-0 m-3`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}</div>
+  <div class="explain"><strong>document.createElement('div')</strong> = creates a new div element in memory. <strong>document.body.appendChild(t)</strong> = adds it to the page. <strong>setTimeout(() => t.remove(), 3000)</strong> = after 3000 milliseconds (3 seconds), automatically remove it. This creates the temporary notification that appears and disappears.</div>
+
+  <div class="code-block">loadData();</div>
+  <div class="explain">The very last line. When the browser finishes reading all the JavaScript, this line immediately calls loadData() — kicking off the whole process of fetching data and displaying the dashboard. Without this line, nothing would ever happen.</div>
+</div>
+
+
+<!-- ═══════════════════════════ CHAPTER 6 ═══════════════════════════ -->
+<div class="section">
+  <div class="section-title">Chapter 6 — Code.gs (Google Apps Script)</div>
+
+  <div class="explain">Google Apps Script runs on Google's servers — not in your browser. It's the bridge between the dashboard and Google Sheets. It's written in JavaScript but has special Google functions for reading/writing spreadsheets.</div>
+
+  <div class="sub-title">Configuration</div>
+  <div class="code-block">const SHEET_NAME = 'Companies';
+const SECRET_KEY = 'sales2024secret';</div>
+  <div class="explain"><strong>SHEET_NAME</strong> = the name of the tab in Google Sheets where data is stored. If the tab doesn't exist, the script creates it automatically. <strong>SECRET_KEY</strong> = must exactly match the one in index.html — this is how the two files authenticate each other.</div>
+
+  <div class="sub-title">doGet() — Main Entry Point</div>
+  <div class="code-block">function doGet(e) {</div>
+  <div class="explain"><strong>doGet</strong> is a special reserved function name in Google Apps Script. Google automatically calls this function whenever someone makes a GET request to your web app URL. The <strong>e</strong> parameter contains everything sent in the request — the URL parameters, headers, etc.</div>
+
+  <div class="code-block">  if (e.parameter.key !== SECRET_KEY) return respond({ error: 'Unauthorized' });</div>
+  <div class="explain"><strong>e.parameter.key</strong> = reads the "key" value from the URL parameters. If it doesn't match our SECRET_KEY, immediately return an error and stop. This protects your data — nobody can read or modify it without the correct key.</div>
+
+  <div class="code-block">  switch (e.parameter.action) {
+    case 'getAll': return respond(getAll());
+    case 'add':    return respond(addCompany(e.parameter));
+    case 'update': return respond(updateCompany(e.parameter));
+    case 'delete': return respond(deleteCompany(e.parameter));
+  }</div>
+  <div class="explain"><strong>switch</strong> = checks the value of action and runs the matching case. Like a railway switch — directing the train (request) to the right track (function). <strong>e.parameter</strong> = passes all URL parameters to each function so it has the data it needs.</div>
+
+  <div class="sub-title">getAll() — Read All Companies</div>
+  <div class="code-block">const sheet = getSheet();
+const rows  = sheet.getDataRange().getValues();</div>
+  <div class="explain"><strong>getSheet()</strong> = our helper function that opens the Companies sheet. <strong>getDataRange()</strong> = selects ALL cells that contain data. <strong>getValues()</strong> = reads those cells as a 2D array — an array of rows, each row being an array of column values.</div>
+
+  <div class="code-block">const companies = rows.slice(1).map((row, i) => ({
+  id:     i + 2,
+  name:   row[0],
+  status: row[1],
+  notes:  row[2],
+  dateAdded: row[3] ? new Date(row[3]).toISOString() : ''
+}));</div>
+  <div class="explain"><strong>rows.slice(1)</strong> = skip the first row (the header row with column titles). <strong>.map()</strong> = transform each remaining row into a neat object. <strong>row[0]</strong> = column A (Company Name). <strong>row[1]</strong> = column B (Status). <strong>row[2]</strong> = column C (Notes). <strong>row[3]</strong> = column D (Date Added). <strong>id: i + 2</strong> = the actual spreadsheet row number. i starts at 0, row 1 is headers, so row 2 is first data row — hence i + 2.</div>
+  <div class="analogy">Reading a spreadsheet row by row and converting each row into a neat labelled package that the dashboard can understand.</div>
+
+  <div class="sub-title">addCompany() — Add a New Row</div>
+  <div class="code-block">function addCompany(p) {
+  const sheet = getSheet();
+  const now   = new Date();
+  sheet.appendRow([p.name, p.status, p.notes || '', now, now]);
+  return { success: true };
+}</div>
+  <div class="explain"><strong>p</strong> = the parameters sent from the dashboard (name, status, notes). <strong>new Date()</strong> = current date and time. <strong>sheet.appendRow([])</strong> = adds a brand new row at the bottom of the spreadsheet. The array items become the column values: A=name, B=status, C=notes, D=date added, E=last updated. <strong>return { success: true }</strong> = sends back a success confirmation to the dashboard.</div>
+
+  <div class="sub-title">updateCompany() — Edit an Existing Row</div>
+  <div class="code-block">function updateCompany(p) {
+  const sheet     = getSheet();
+  const row       = parseInt(p.id);
+  const now       = new Date();
+  const dateAdded = sheet.getRange(row, 4).getValue();
+  sheet.getRange(row, 1, 1, 5).setValues([[p.name, p.status, p.notes, dateAdded, now]]);
+  return { success: true };
+}</div>
+  <div class="explain"><strong>parseInt(p.id)</strong> = the spreadsheet row number to update. <strong>sheet.getRange(row, 4).getValue()</strong> = reads the original "Date Added" from column 4 so we don't accidentally overwrite it. <strong>sheet.getRange(row, 1, 1, 5)</strong> = selects 1 row, starting at column 1, spanning 5 columns. <strong>setValues([[...]])</strong> = writes new values to those 5 cells. The double array [[...]] is needed because setValues expects a 2D array.</div>
+
+  <div class="sub-title">deleteCompany() — Remove a Row</div>
+  <div class="code-block">function deleteCompany(p) {
+  getSheet().deleteRow(parseInt(p.id));
+  return { success: true };
+}</div>
+  <div class="explain"><strong>deleteRow(n)</strong> = permanently deletes row number n from the spreadsheet. All rows below it automatically shift up. <strong>parseInt(p.id)</strong> = converts the ID to a whole number since URL parameters come as text.</div>
+
+  <div class="sub-title">getSheet() — Opens or Creates the Sheet</div>
+  <div class="code-block">function getSheet() {
+  const ss    = SpreadsheetApp.getActiveSpreadsheet();
+  let   sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    const header = sheet.getRange(1, 1, 1, 5);
+    header.setValues([['Company Name', 'Status', 'Notes', 'Date Added', 'Last Updated']]);
+    header.setFontWeight('bold');
+    header.setBackground('#e8f0fe');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}</div>
+  <div class="explain"><strong>SpreadsheetApp.getActiveSpreadsheet()</strong> = Google's built-in function to open the spreadsheet this script is attached to. <strong>getSheetByName('Companies')</strong> = find the tab named "Companies". <strong>if (!sheet)</strong> = if that tab doesn't exist yet, create it and add formatted headers. <strong>setFrozenRows(1)</strong> = keeps the header row visible when scrolling down in the spreadsheet.</div>
+
+  <div class="sub-title">respond() — Sends Data Back</div>
+  <div class="code-block">function respond(data) {
+  return ContentService
+    .createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}</div>
+  <div class="explain"><strong>JSON.stringify(data)</strong> = converts a JavaScript object into a JSON text string. For example: <em>{success:true}</em> becomes the text <em>'{"success":true}'</em>. <strong>ContentService.createTextOutput()</strong> = Google's way of creating a response to send back. <strong>setMimeType(JSON)</strong> = tells the browser "this response is JSON format" so the dashboard's fetch() knows how to read it.</div>
+</div>
+
+
+<!-- ═══════════════════════════ CHAPTER 7 ═══════════════════════════ -->
+<div class="section">
+  <div class="section-title">Chapter 7 — Quick Reference Summary</div>
+
+  <div class="sub-title">Language Cheat Sheet</div>
+  <table>
+    <tr><th>Symbol/Word</th><th>Language</th><th>Meaning</th></tr>
+    <tr><td>&lt;div&gt;</td><td>HTML</td><td>A generic container box</td></tr>
+    <tr><td>&lt;button&gt;</td><td>HTML</td><td>A clickable button</td></tr>
+    <tr><td>&lt;input&gt;</td><td>HTML</td><td>A text input field</td></tr>
+    <tr><td>&lt;select&gt;</td><td>HTML</td><td>A dropdown menu</td></tr>
+    <tr><td>id="name"</td><td>HTML</td><td>Unique name for JavaScript to find it</td></tr>
+    <tr><td>class="name"</td><td>HTML/CSS</td><td>Group name for styling</td></tr>
+    <tr><td>color: #fff</td><td>CSS</td><td>Set text colour to white</td></tr>
+    <tr><td>padding: 10px</td><td>CSS</td><td>Space inside an element</td></tr>
+    <tr><td>margin: 10px</td><td>CSS</td><td>Space outside an element</td></tr>
+    <tr><td>border-radius</td><td>CSS</td><td>Rounded corners</td></tr>
+    <tr><td>const / let</td><td>JavaScript</td><td>Store a value in a variable</td></tr>
+    <tr><td>function</td><td>JavaScript</td><td>A reusable block of code</td></tr>
+    <tr><td>async/await</td><td>JavaScript</td><td>Wait for internet responses</td></tr>
+    <tr><td>fetch()</td><td>JavaScript</td><td>Send a request to a URL</td></tr>
+    <tr><td>.filter()</td><td>JavaScript</td><td>Keep only matching items</td></tr>
+    <tr><td>.map()</td><td>JavaScript</td><td>Transform each item in a list</td></tr>
+    <tr><td>doGet(e)</td><td>Apps Script</td><td>Runs when URL is called</td></tr>
+    <tr><td>appendRow()</td><td>Apps Script</td><td>Add a row to Google Sheet</td></tr>
+    <tr><td>deleteRow()</td><td>Apps Script</td><td>Delete a row from Google Sheet</td></tr>
+    <tr><td>getValues()</td><td>Apps Script</td><td>Read cells from Google Sheet</td></tr>
+  </table>
+
+  <div class="sub-title">The Full Request Flow — Step by Step</div>
+  <table>
+    <tr><th>Step</th><th>Where</th><th>What happens</th></tr>
+    <tr><td>1</td><td>Browser</td><td>You open the GitHub Pages URL</td></tr>
+    <tr><td>2</td><td>GitHub</td><td>Sends the index.html file to your browser</td></tr>
+    <tr><td>3</td><td>Browser</td><td>Reads HTML → shows loading spinner</td></tr>
+    <tr><td>4</td><td>JavaScript</td><td>loadData() runs → fetch() sends request to SCRIPT_URL</td></tr>
+    <tr><td>5</td><td>Google Apps Script</td><td>doGet() receives request → checks SECRET_KEY</td></tr>
+    <tr><td>6</td><td>Google Apps Script</td><td>Calls getAll() → reads all rows from Google Sheet</td></tr>
+    <tr><td>7</td><td>Google Apps Script</td><td>respond() converts data to JSON → sends back</td></tr>
+    <tr><td>8</td><td>JavaScript</td><td>Receives JSON → stores in companies array</td></tr>
+    <tr><td>9</td><td>JavaScript</td><td>renderStats(), drawCharts(), renderTable() run</td></tr>
+    <tr><td>10</td><td>Browser</td><td>Loading spinner hides → Dashboard appears!</td></tr>
+  </table>
+</div>
+
+<div style="text-align:center;padding:40px;color:#666;border-top:1px solid #333;margin-top:40px">
+  <div style="font-size:2rem;margin-bottom:12px">🎉</div>
+  <div style="color:#FFE066;font-size:1.1rem;font-weight:700">You now understand every line of your Sales Dashboard!</div>
+  <div style="margin-top:8px;font-size:0.85rem">Generated by Claude AI</div>
+</div>
+
+</body>
+</html>
